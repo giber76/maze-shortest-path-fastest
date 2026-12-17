@@ -228,6 +228,9 @@ def solve(seg):
     s = seg.find(83)
     e = seg.find(69)
     n = len(seg)
+    manh = abs(s // w - e // w) + abs(s % w - e % w)
+    if manh == 1:
+        return 1
     if n < 2000:
         return uni(seg, w, s, e)
     rows = (n + 1) // w
@@ -235,7 +238,6 @@ def solve(seg):
     walls = seg.count(35)
     open_cells = cells - walls
     density = walls / cells
-    manh = abs(s // w - e // w) + abs(s % w - e % w)
     # Expected path length as a multiple of the Manhattan distance,
     # by wall density: near 1 on open grids, large on perfect mazes.
     if density < 0.20:
